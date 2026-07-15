@@ -67,7 +67,7 @@ export const handleGetUserById = async (
   try {
     const { id } = req.params;
 
-    const user = getById(id)
+    const user = await getById(id)
 
     return res.status(200).json(user);
   } catch (error: any) {

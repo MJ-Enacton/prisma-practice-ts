@@ -23,7 +23,7 @@ type DeletePost = Request<PostIdParams, {}, {}, {}>;
 export const handleCreatePost = async (req: CreatePost, res: Response) => {
   try {
     const data: PostDTO = req.body;
-    const post = createPost(data);
+    const post = await createPost(data);
 
     return res.status(200).json({
       message: "Post created successfully",
@@ -63,7 +63,7 @@ export const getPostById = async (req: GetPostById, res: Response) => {
   try {
     const { id } = req.params;
 
-    const post = getById(id);
+    const post = await getById(id);
     return res.status(200).json({
       post,
     });
@@ -79,7 +79,7 @@ export const handleUpdatePost = async (req: UpdatePost, res: Response) => {
   try {
     const { id } = req.params;
     const data: PostDTO = req.body;
-    const updatepost = updatePost(id, data);
+    const updatepost = await updatePost(id, data);
 
     return res.status(200).json({
       message: "Post updated successfully",
@@ -96,7 +96,7 @@ export const handleUpdatePost = async (req: UpdatePost, res: Response) => {
 export const handleDeletePost = async (req: DeletePost, res: Response) => {
   try {
     const { id } = req.params;
-    const post = deletePost(id);
+    const post = await deletePost(id);
 
     return res.status(200).json({
       message: "Post deleted successfully",
